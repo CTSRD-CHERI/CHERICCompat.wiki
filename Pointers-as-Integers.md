@@ -5,7 +5,7 @@ In CHERI C, a pointer is a *memory capability*, an unforgeable value granting ac
 `intptr_t` vs `__intcap_t`
 --------------------------
 
-The CHERI C compiler provides an `__intcap_t` built-in type (and an associated unsigned `__uintcap_t`).  In the *pure-capability ABI* (i.e. when all pointers and not those tagged with the `__capability` modifier are represented by capabilities), `intptr_t` is a `typedef` for `__intcap_t`.  In the *hybrid ABI`, `__uintcap_t` is available as a separate type and should be `typedef`'d to `intcap_t`.
+The CHERI C compiler provides an `__intcap_t` built-in type (and an associated unsigned `__uintcap_t`).  In the *pure-capability ABI* (i.e. when all pointers and not those tagged with the `__capability` modifier are represented by capabilities), `intptr_t` is a `typedef` for `__intcap_t`.  In the *hybrid ABI*, `__uintcap_t` is available as a separate type and should be `typedef`'d to `intcap_t`.
 
 In a conventional architecture, `intptr_t` is represented as an integer value, representing an address.  This means that all of the arithmetic operations work on it just as they would on, for example, a `long`.  In contrast, `__intcap_t` is represented as a memory capability and so operations are performed on the *offset*, not on the virtual address.  For addition, this is 
 
@@ -74,4 +74,4 @@ p = (char*)((uintptr_t)p & (uintptr_t)~7);
 References
 ----------
 
-Issues in porting Duktape to CHERI: svaarala/duktape#530
+Issues in porting Duktape to CHERI: [svaarala/duktape#530](https://github.com/svaarala/duktape/issues/530)
