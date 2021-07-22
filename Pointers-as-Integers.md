@@ -1,3 +1,5 @@
+**NOTE: This page is highly outdated and does not reflect the current state of CHERI C/C++ as it exists today. Please see the [CHERI C/C++ Programming Guide](https://github.com/CTSRD-CHERI/cheri-c-programming) for an up-to-date and more complete guide.**
+
 C evolved from BCPL, which did not differentiate pointer and integer values - a pointer was just an integer that you chose to use as an address.  C evolved to support machines with segmented memory and an abstract machine with a more abstract notion of a pointer.
 
 In CHERI C, a pointer is a *memory capability*, an unforgeable value granting access to a range of memory and including an offset within that range.  This means that pointers are not integers and any casts between pointer and programmers must be more careful about casts between pointers and integer values than in implementations where, for example, `void*` and `long` have the same concrete representation.
